@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Hug Day - Rishabh ❤️ Rani</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff4e8a,#6a00ff);
+    overflow:hidden;
+    color:white;
+}
+
+/* Title */
+h1{
+    position:absolute;
+    top:8%;
+    text-align:center;
+    font-size:36px;
+    text-shadow:0 0 15px white;
+}
+
+/* Hug Container */
+.scene{
+    position:relative;
+    width:300px;
+    height:220px;
+}
+
+/* Person */
+.person{
+    position:absolute;
+    bottom:0;
+    width:90px;
+    height:160px;
+    border-radius:50px;
+    transition:2s ease-in-out;
+}
+
+/* Left */
+.left{
+    left:0;
+    background:#ffb6c1;
+}
+
+/* Right */
+.right{
+    right:0;
+    background:#add8e6;
+}
+
+/* Head */
+.person::before{
+    content:"";
+    position:absolute;
+    top:-50px;
+    left:50%;
+    transform:translateX(-50%);
+    width:70px;
+    height:70px;
+    background:white;
+    border-radius:50%;
+}
+
+/* Hug Animation */
+.hug-left{
+    left:105px !important;
+}
+
+.hug-right{
+    right:105px !important;
+}
+
+/* Button */
+button{
+    position:absolute;
+    bottom:8%;
+    padding:12px 28px;
+    border:none;
+    border-radius:25px;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    color:#ff4e8a;
+    transition:0.3s;
+    box-shadow:0 0 15px white;
+}
+
+button:hover{
+    background:#ff4e8a;
+    color:white;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Hug Day 🤗<br>Rishabh ❤️ Rani</h1>
+
+<div class="scene">
+    <div class="person left" id="left"></div>
+    <div class="person right" id="right"></div>
+</div>
+
+<button onclick="startHug()">Send Virtual Hug 💖</button>
+
+<!-- Local Audio (Safe for deploy) -->
+<audio id="music" loop>
+    <!-- Replace this with your own song file -->
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const left = document.getElementById("left");
+const right = document.getElementById("right");
+const music = document.getElementById("music");
+
+function startHug(){
+    left.classList.add("hug-left");
+    right.classList.add("hug-right");
+
+    // Play music safely (browser policy safe)
+    music.play().catch(()=>{});
+}
+
+/* Hearts Generator */
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.bottom="0px";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+},700);
+</script>
+
+</body>
+</html>
